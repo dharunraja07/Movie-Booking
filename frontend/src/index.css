@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root{font-family:Inter,Arial,sans-serif;color:#e5e7eb;background:#111827;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:#111827;color:#e5e7eb}
+button,input,select,textarea{font:inherit}
+a{transition:color .15s ease,background-color .15s ease}
+::selection{background:#f59e0b;color:#111827}
+header{background:#111827!important;border-color:#374151!important}
+header>div{max-width:1152px!important;min-height:68px}
+header a:first-child{font-size:20px!important;font-weight:700}
+header nav a:hover{color:#fbbf24!important}
+main{max-width:1152px!important;padding-top:28px!important;padding-bottom:48px!important}
+.bg-red-600{background:#d97706!important;color:#111827!important}
+.hover\:bg-red-700:hover{background:#f59e0b!important}
+.text-red-500,.text-red-400{color:#fbbf24!important}
+.border-red-800{border-color:#92400e!important}
+input,select,textarea{background:#1f2937!important;border:1px solid #4b5563!important;color:#f9fafb!important;border-radius:7px!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#f59e0b!important;box-shadow:0 0 0 2px rgba(245,158,11,.15)}
+button{font-weight:600}
+.cine-hero{background:#1f2937;border:1px solid #374151;border-radius:12px;margin-bottom:34px;padding:34px}
+.cine-hero:before,.cine-hero:after{display:none}
+.cine-hero-content{max-width:620px;padding:0}
+.cine-eyebrow{color:#fbbf24;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.cine-eyebrow:before{display:none}
+.cine-hero h1{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-1px;margin:12px 0;color:#f9fafb;font-weight:700}
+.cine-hero p{color:#d1d5db;line-height:1.6;font-size:14px;max-width:520px}
+.cine-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cine-primary,.cine-secondary{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:7px;font-size:13px;font-weight:600}
+.cine-primary{background:#f59e0b;color:#111827}.cine-primary:hover{background:#fbbf24}
+.cine-secondary{border:1px solid #6b7280;color:#f9fafb;background:transparent}.cine-secondary:hover{background:#374151}
+.cine-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.cine-section-head h2{font-size:21px;font-weight:700;color:#f9fafb;margin:4px 0 0}
+.cine-section-head a{color:#fbbf24;font-size:13px;font-weight:600}
+.cine-movie-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cine-movie-card{overflow:hidden;border:1px solid #374151;border-radius:10px;background:#1f2937;transition:border-color .15s ease}
+.cine-movie-card:hover{border-color:#d97706}
+.cine-movie-poster{aspect-ratio:2/2.7;background:#374151;overflow:hidden}
+.cine-movie-poster img{width:100%;height:100%;object-fit:cover}
+.cine-movie-info{padding:12px}
+.cine-movie-title{font-size:14px;font-weight:600;color:#f9fafb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cine-movie-meta{font-size:11px;color:#9ca3af;margin-top:6px}
+.cine-movie-rating{color:#fbbf24;font-size:11px;font-weight:600}
+.cine-movie-cta{display:block;text-align:center;margin-top:12px;padding:9px;border-radius:6px;background:#374151;color:#f9fafb;font-size:12px;font-weight:600}
+.cine-movie-cta:hover{background:#f59e0b;color:#111827}
+.cine-search{display:flex;gap:8px;max-width:600px;margin:0 0 24px}
+.cine-search input{flex:1;padding:11px 13px}
+.cine-search button{padding:0 18px;border-radius:7px;background:#f59e0b;color:#111827}
+@media(max-width:800px){.cine-movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:20px 16px 40px!important}header>div{flex-wrap:wrap;padding:10px 16px!important}header nav{gap:14px!important;flex-wrap:wrap}header nav a{font-size:12px}.cine-hero{padding:22px}.cine-movie-grid{gap:10px}.cine-movie-info{padding:10px}.cine-section-head h2{font-size:19px}}

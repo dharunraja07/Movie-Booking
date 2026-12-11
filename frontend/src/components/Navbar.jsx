@@ -1,0 +1,9 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { Film, LogOut, Ticket, ShieldCheck, User } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
+export default function Navbar() {
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
+  const handleLogout = () => { logout(); navigate('/login'); };
+  return <header className="sticky top-0 z-30 border-b"><div className="max-w-6xl mx-auto px-4 flex items-center justify-between gap-4"><Link to="/" className="flex items-center gap-2 text-lg font-bold text-white"><span className="flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-300/20"><Film className="w-5 h-5 text-amber-400" /></span><span>CineBook<span className="text-amber-400">.</span></span></Link><nav className="flex items-center gap-5 text-sm"><Link to="/" className="text-zinc-300 hover:text-white">Home</Link><Link to="/movies" className="text-zinc-300 hover:text-white">Explore</Link>{isAuthenticated && <Link to="/my-bookings" className="flex items-center gap-1 text-zinc-300 hover:text-white"><Ticket className="w-4 h-4 text-amber-400" /> My Bookings</Link>}{isAdmin && <Link to="/admin" className="flex items-center gap-1 text-amber-400 font-medium"><ShieldCheck className="w-4 h-4" /> Admin</Link>}</nav><div className="flex items-center gap-3 text-sm">{isAuthenticated ? <><span className="hidden sm:flex items-center gap-1.5 text-zinc-300"><User className="w-4 h-4 text-zinc-400" />{user?.name}</span><button onClick={handleLogout} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200"><LogOut className="w-4 h-4" /><span>Logout</span></button></> : <><Link to="/login" className="px-3 py-2 text-zinc-300 hover:text-white">Login</Link><Link to="/register" className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold">Get started</Link></>}</div></div></header>;
+}
